@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import prisma from "@/lib/prisma";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/src/generated/prisma";
 import { normalizeCourseCode } from "@/lib/courseTags";
 
 function buildWhere(search: string): Prisma.syllabiWhereInput {

@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import prisma from "@/lib/prisma";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/src/generated/prisma";
 
 function buildWhere(
     search: string,
