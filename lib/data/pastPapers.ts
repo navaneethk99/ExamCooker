@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import prisma from "@/lib/prisma";
 import { normalizeGcsUrl } from "@/lib/normalizeGcsUrl";
-import { Prisma } from "@/src/generated/prisma";
+import { Prisma } from "@prisma/client";
 
 function buildWhere(
     search: string,
@@ -195,4 +195,24 @@ export async function getRelatedPastPapersByCourseCode(input: {
         title: paper.title,
         thumbNailUrl: normalizeGcsUrl(paper.thumbNailUrl) ?? paper.thumbNailUrl,
     }));
+}
+
+export async function getPastPapersByAuthor(userId: string) {
+    return prisma.pastPaper.findMany({
+        where: { authorId: userId },
+        orderBy: { createdAt: "desc" },
+        select: {
+            id: true,
+            title: true,
+            thumbNailUrl: true,
+            isClear: true,
+            createdAt: true,
+            updatedAt: true,
+        },
+    }).then((items) =>
+        items.map((item) => ({
+            ...item,
+            thumbNailUrl: normalizeGcsUrl(item.thumbNailUrl) ?? item.thumbNailUrl,
+        }))
+    );
 }

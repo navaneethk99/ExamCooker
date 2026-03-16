@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Tag } from "@/src/generated/prisma";
+import type { Tag } from "@prisma/client";
 import { extractCourseFromTag } from "@/lib/courseTags";
 
 const TagContainer = ({tags}:{tags:Tag[]|undefined}) => {

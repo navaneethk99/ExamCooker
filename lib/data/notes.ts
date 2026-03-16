@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import prisma from "@/lib/prisma";
 import { normalizeGcsUrl } from "@/lib/normalizeGcsUrl";
-import { Prisma } from "@/src/generated/prisma";
+import { Prisma } from "@prisma/client";
 
 function buildWhere(search: string, tags: string[]): Prisma.NoteWhereInput {
     return {

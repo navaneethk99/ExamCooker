@@ -1,5 +1,5 @@
 const dotenv = require("dotenv");
-const { PrismaClient } = require("../src/generated/prisma");
+const { PrismaClient } = require("@prisma/client");
 
 dotenv.config();
 

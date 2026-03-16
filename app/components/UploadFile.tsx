@@ -18,6 +18,7 @@ const isImageFile = (file: File) => file.type.startsWith("image/");
 const stripExtension = (filename: string) => filename.replace(/\.[^/.]+$/, "");
 
 const UploadFile = ({allTags, variant}: { allTags: string[], variant: "Notes" | "Past Papers" }) => {
+    const formId = variant === "Past Papers" ? "past-paper-upload-form" : "notes-upload-form";
     const [fileTitles, setFileTitles] = useState<string[]>([]);
     const [year, setYear] = useState('');
     const [slot, setSlot] = useState('');
@@ -49,28 +50,30 @@ const UploadFile = ({allTags, variant}: { allTags: string[], variant: "Notes" | 
 
         startTransition(async () => {
             try {
-                const formDatas = files.map((file, index) => {
-                    const formData = new FormData();
-                    formData.append("file", file);
-                    formData.append("filetitle", fileTitles[index]);
-                    return formData;
-                })
-                const promises = formDatas.map(async (formData) => {
+                const results = await Promise.all(
+                    files.map(async (file, index) => {
+                        const formData = new FormData();
+                        formData.append("file", file);
+                        formData.append("filetitle", fileTitles[index]);
 
-                    const response = await fetch(`${process.env.NEXT_PUBLIC_MICROSERVICE_URL}/process_pdf`, {
-                        method: "POST",
-                        body: formData,
-                    });
+                        const response = await fetch("/api/process_pdf", {
+                            method: "POST",
+                            body: formData,
+                        });
 
-                    if (!response.ok) {
-                        console.log(response);
-                        throw new Error(`Failed to upload file ${formData.get("fileTitle")}`);
-                    }
+                        if (!response.ok) {
+                            console.log(response);
+                            const payload = await response.json().catch(() => null);
+                            const errorMessage =
+                                payload && typeof payload.error === "string"
+                                    ? payload.error
+                                    : `Failed to upload file ${formData.get("filetitle")}`;
+                            throw new Error(errorMessage);
+                        }
 
-                    return await response.json();
-                });
-
-                const results = await Promise.all(promises) as {
+                        return await response.json();
+                    })
+                ) as {
                     fileUrl: string,
                     thumbnailUrl: string,
                     filename: string,
@@ -85,7 +88,7 @@ const UploadFile = ({allTags, variant}: { allTags: string[], variant: "Notes" | 
 
                 toast({title: "Selected files uploaded successfully."})
 
-                router.push(`/past_papers`)
+                router.push(variant === "Past Papers" ? "/past_papers" : "/notes")
 
                 // todo delete the next 5 lines and uncomment the previous line
                 // setFiles([]);
@@ -302,14 +305,14 @@ const UploadFile = ({allTags, variant}: { allTags: string[], variant: "Notes" | 
                         <div className="absolute inset-0 bg-black dark:bg-[#3BF4C7]"/>
                         <div
                             className="dark:absolute dark:inset-0 dark:blur-[75px] dark:lg:bg-none lg:dark:group-hover:bg-[#3BF4C7] transition dark:group-hover:duration-200 duration-1000"/>
-                        <button type="submit" onClick={handleSubmit} disabled={pending}
+                        <button type="submit" form={formId} disabled={pending}
                                 className="dark:text-[#D5D5D5] dark:group-hover:text-[#3BF4C7] dark:group-hover:border-[#3BF4C7] dark:border-[#D5D5D5] dark:bg-[#0C1222] border-black border-2 relative px-3 sm:px-4 py-2 text-sm sm:text-lg whitespace-nowrap bg-[#3BF4C7] text-black font-bold group-hover:-translate-x-1 group-hover:-translate-y-1 transition duration-150">
                             {pending ? "Uploading..." : "Upload"}
                         </button>
                     </div>
 
                 </div>
-                <form onSubmit={handleSubmit} className='w-full space-y-4'>
+                <form id={formId} onSubmit={handleSubmit} className='w-full space-y-4'>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 place-content-center">
                         <div>
                             <select

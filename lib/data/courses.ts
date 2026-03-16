@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { Prisma } from "@/src/generated/prisma";
+import { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { getAliasCourseCodes } from "@/lib/courseAliases";
 import { extractCourseFromTag, normalizeCourseCode } from "@/lib/courseTags";

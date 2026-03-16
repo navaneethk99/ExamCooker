@@ -1,4 +1,4 @@
-import {type Comment, PrismaClient} from "@/src/generated/prisma";
+import { type Comment, PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 

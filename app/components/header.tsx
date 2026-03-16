@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import Image from "@/app/components/common/AppImage";
 import profile from "@/public/assets/Profile.svg";
 import { SignOut } from "./sign-out";
@@ -15,6 +16,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = () => {
   const { data: session } = useSession();
+  const router = useRouter();
   const isAuthed = Boolean(session?.user);
   const [showOverlay, setShowOverlay] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -87,6 +89,16 @@ const Header: React.FC<HeaderProps> = () => {
                     Email:
                     <br /> {session?.user?.email}
                   </p>
+                  <button
+                    type="button"
+                    className="mb-3 inline-flex border border-black px-3 py-2 text-sm font-semibold text-black transition hover:-translate-x-0.5 hover:-translate-y-0.5 dark:border-[#D5D5D5] dark:text-[#D5D5D5]"
+                    onClick={() => {
+                      setShowOverlay(false);
+                      router.push("/my_uploads");
+                    }}
+                  >
+                    My uploads
+                  </button>
                   <SignOut>
                     <span className="text-red-500 hover:underline dark:text-red-400">
                       Logout

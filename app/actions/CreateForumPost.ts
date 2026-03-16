@@ -1,6 +1,6 @@
 'use server'
 
-import { PrismaClient, Tag } from '@/src/generated/prisma'
+import { PrismaClient, Tag } from '@prisma/client'
 import { auth } from '../auth'
 import { revalidatePath, revalidateTag } from 'next/cache'
 

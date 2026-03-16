@@ -2,7 +2,7 @@ import { unstable_rethrow } from 'next/navigation'
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { normalizeGcsUrl } from '@/lib/normalizeGcsUrl'
-import { Prisma, PastPaper } from '@/src/generated/prisma'
+import { Prisma, PastPaper } from '@prisma/client'
 import { parsePaperTitle, ParsedPaperTitle } from '@/lib/paperTitle'
 
 const DEFAULT_LIMIT = 40

@@ -1,6 +1,6 @@
 import React from "react";
 import UploadFile from "@/app/components/UploadFile";
-import { PrismaClient } from "@/src/generated/prisma";
+import { PrismaClient } from "@prisma/client";
 
 
 async function UploadPaperPage() {
